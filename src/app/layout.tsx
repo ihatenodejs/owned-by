@@ -1,6 +1,5 @@
 import type { Metadata } from 'next';
 import '@fontsource-variable/manrope';
-import { Analytics } from '@vercel/analytics/react';
 import { siteConfig } from '@/config';
 import './globals.css';
 
@@ -18,7 +17,6 @@ export default function RootLayout({
     <html lang='en'>
       <body>
         {children}
-        <Analytics />
       </body>
     </html>
   );
