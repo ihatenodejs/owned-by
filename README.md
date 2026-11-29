@@ -25,7 +25,7 @@ See [`.env.example`](.env.example) for a full example.
 | `SITE_DESCRIPTION` | No | `This domain is owned by <OWNER_NAME>.` | `<meta name="description">` |
 | `SITE_HEADING` | No | `This domain is owned by <OWNER_NAME>` | Main `<h1>` heading |
 | `SITE_PARAGRAPHS` | No | `["There is currently no project hosted at this domain."]` | JSON array of paragraph strings |
-| `SITE_LINKS` | No | `[]` | JSON array of `{ label, url, icon }` (`website`, `blog`, `github`) |
+| `SITE_LINKS` | No | `[]` | JSON array of `{ label, url, icon }` (`website`, `blog`, `github`); a single object is also accepted |
 | `FOOTER_TEXT` | No | `Copyright-free and open source on` | Footer text prefix |
 | `FOOTER_LINK_TEXT` | No | `GitHub` | Footer link label |
 | `FOOTER_LINK_URL` | No | `https://github.com/ihatenodejs/owned-by` | Footer link URL (`http://` or `https://`) |

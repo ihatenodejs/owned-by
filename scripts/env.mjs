@@ -56,15 +56,21 @@ function validateEmail(rawEmail) {
 }
 
 /**
- * Parse a JSON array environment variable with clear error reporting.
+ * Parse a JSON environment variable with clear error reporting.
  */
-function parseJsonArray(raw, fieldName) {
-  let parsed;
+function parseJson(raw, fieldName) {
   try {
-    parsed = JSON.parse(raw);
+    return JSON.parse(raw);
   } catch (err) {
     throw new Error(`${fieldName} must be valid JSON: ${err.message}`);
   }
+}
+
+/**
+ * Parse a JSON array environment variable with clear error reporting.
+ */
+function parseJsonArray(raw, fieldName) {
+  const parsed = parseJson(raw, fieldName);
 
   if (!Array.isArray(parsed)) {
     throw new Error(`${fieldName} must be a JSON array.`);
@@ -121,7 +127,14 @@ export function resolveConfig(env = process.env) {
 
   let links = [];
   if (env.SITE_LINKS !== undefined && env.SITE_LINKS.trim() !== '') {
-    const parsedLinks = parseJsonArray(env.SITE_LINKS, 'SITE_LINKS');
+    const rawLinks = parseJson(env.SITE_LINKS, 'SITE_LINKS');
+    const parsedLinks =
+      rawLinks && typeof rawLinks === 'object' && !Array.isArray(rawLinks)
+        ? [rawLinks]
+        : rawLinks;
+    if (!Array.isArray(parsedLinks)) {
+      throw new Error('SITE_LINKS must be a JSON array or link object.');
+    }
     links = parsedLinks.map((item, idx) => {
       if (!item || typeof item !== 'object' || Array.isArray(item)) {
         throw new Error(`SITE_LINKS[${idx}] must be an object.`);

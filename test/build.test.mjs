@@ -25,6 +25,16 @@ test('resolveConfig applies derived defaults with only OWNER_NAME', () => {
   assert.equal(config.footer.linkUrl, 'https://github.com/ihatenodejs/owned-by');
 });
 
+test('resolveConfig accepts a single link object in SITE_LINKS', () => {
+  const config = resolveConfig({
+    OWNER_NAME: 'Aidan',
+    SITE_LINKS: '{"label":"My Website","url":"https://p0ntus.com","icon":"website"}',
+  });
+  assert.deepEqual(config.links, [
+    { label: 'My Website', url: 'https://p0ntus.com/', icon: 'website' },
+  ]);
+});
+
 test('resolveConfig rejects missing OWNER_NAME', () => {
   assert.throws(() => resolveConfig({}), /OWNER_NAME/);
   assert.throws(() => resolveConfig({ OWNER_NAME: '   ' }), /OWNER_NAME/);
