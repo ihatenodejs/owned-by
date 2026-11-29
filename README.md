@@ -1,65 +1,55 @@
 # owned-by
 
-A landing page to display a (sub)domains owners' information.
+A zero-dependency static landing page generator for displaying a (sub)domain's owner information. Designed for Cloudflare Pages with zero client-side JavaScript.
 
-## How to self host
+## Deploy to Cloudflare Pages
 
-### 1. Install Docker
+1. Connect this repository in **Cloudflare Dashboard** → **Workers & Pages** → **Create** → **Pages**.
+2. Configure the build settings:
+   - **Framework preset**: `None`
+   - **Build command**: `bun scripts/build.mjs`
+   - **Build output directory**: `dist`
+3. Add build-time environment variables under **Settings → Variables and Secrets** (`OWNER_NAME` is required; see below).
+   - Set `SKIP_DEPENDENCY_INSTALL` to `true`
+4. Deploy. Update any variable and trigger a redeployment to update the page.
 
-```bash
-curl -fsSL https://get.docker.com -o install-docker.sh # download docker install script
-cat install-docker.sh # verify the contents if you desire
-sudo sh install-docker.sh # install docker
-```
+## Configuration
 
-### 2. Configure
+See [`.env.example`](.env.example) for a full example.
 
-Now, you can edit `src/config.ts` to your liking.
+| Variable | Required | Default | Description |
+| --- | --- | --- | --- |
+| `OWNER_NAME` | Yes | — | Domain owner's name |
+| `OWNER_EMAIL` | No | Omitted | Contact email (`mailto:` link); section hidden if unset |
+| `SITE_TITLE` | No | `Domain owned by <OWNER_NAME>` | HTML `<title>` |
+| `SITE_DESCRIPTION` | No | `This domain is owned by <OWNER_NAME>.` | `<meta name="description">` |
+| `SITE_HEADING` | No | `This domain is owned by <OWNER_NAME>` | Main `<h1>` heading |
+| `SITE_PARAGRAPHS` | No | `["There is currently no project hosted at this domain."]` | JSON array of paragraph strings |
+| `SITE_LINKS` | No | `[]` | JSON array of `{ label, url, icon }` (`website`, `blog`, `github`) |
+| `FOOTER_TEXT` | No | `Copyright-free and open source on` | Footer text prefix |
+| `FOOTER_LINK_TEXT` | No | `GitHub` | Footer link label |
+| `FOOTER_LINK_URL` | No | `https://github.com/ihatenodejs/owned-by` | Footer link URL (`http://` or `https://`) |
 
-### 3. Run
+## Local Development
 
-Now, you can use the default docker compose file to run `owned-by`. Configure it to your liking as well.
-
-```bash
-cp examples/docker-compose.yml docker-compose.yml # copy example
-vim docker-compose.yml # configure
-docker compose up -d # run
-```
-
-## Development instructions
-
-### 1. Install Bun (`npm` but faster!)
-
-#### Windows
-
-```bash
-powershell -c "irm bun.sh/install.ps1 | iex"
-```
-
-#### Linux & macOS
+Requires [Bun](https://bun.sh) 1.0+ (zero `bun install` needed).
 
 ```bash
-curl -fsSL https://bun.sh/install | bash
+cp .env.example .env
+bun run dev
 ```
 
-### 2. Install deps
+This starts a local server at `http://127.0.0.1:3000` with live browser reload whenever `src/`, `public/`, or `.env` changes.
+
+To produce a production build in `dist/`:
 
 ```bash
-bun install
+bun run build
 ```
 
-### 3. Configure
-
-Now, you can edit `src/config.ts` to your liking.
+Run syntax checks and unit tests:
 
 ```bash
-vim src/config.ts
+bun run check
+bun test
 ```
-
-### 4. Run dev server
-
-```bash
-bun dev
-```
-
-You will now have a server started on port 3000. Simply go to `http://localhost:3000` in your browser, and your dev server will build the pages as you make requests.

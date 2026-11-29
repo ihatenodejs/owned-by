@@ -1,7 +1,0 @@
-.prettierrc
-.prettierignore
-.gitignore
-package-lock.json
-README.md
-.next
-node_modules

@@ -1,0 +1,29 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v5
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: latest
+
+      - name: Syntax check
+        run: bun run check
+
+      - name: Run unit tests
+        run: bun test
+
+      - name: Validate static build
+        env:
+          OWNER_NAME: Example
+          OWNER_EMAIL: example@example.com
+        run: bun run build

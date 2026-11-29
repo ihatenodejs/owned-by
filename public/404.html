@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>404 — Page Not Found</title>
+    <meta name="robots" content="noindex" />
+    <link
+      rel="preload"
+      href="/fonts/manrope-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <style>
+      @font-face {
+        font-family: 'Manrope Variable';
+        src: url('/fonts/manrope-latin-wght-normal.woff2') format('woff2-variations');
+        font-weight: 200 800;
+        font-style: normal;
+        font-display: swap;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 1.5rem 1rem;
+        background-color: #0f172a;
+        color: #ffffff;
+        font-family: 'Manrope Variable', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 36rem;
+        background: rgba(255, 255, 255, 0.1);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 255, 255, 0.2);
+        border-radius: 0.5rem;
+        padding: 2rem;
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 1.875rem;
+        line-height: 2.25rem;
+        font-weight: 600;
+      }
+
+      p {
+        margin: 1rem 0 0;
+        line-height: 1.625;
+      }
+
+      .actions {
+        margin-top: 2rem;
+      }
+
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background-color: #64748b;
+        color: #ffffff;
+        padding: 0.5rem 1rem;
+        border-radius: 0.5rem;
+        text-decoration: none;
+        transition: background-color 0.15s ease;
+      }
+
+      .btn:hover {
+        background-color: #475569;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>404 — Page Not Found</h1>
+      <p>The page you requested does not exist at this domain.</p>
+      <div class="actions">
+        <a href="/" class="btn">Return Home</a>
+      </div>
+    </main>
+  </body>
+</html>
